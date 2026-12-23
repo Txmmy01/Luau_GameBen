@@ -24,16 +24,20 @@ local cashLabel=label(hud,"Coins: loading",UDim2.new(1,-24,0,30),UDim2.fromOffse
 local powerLabel=label(hud,"Throw Power: --",UDim2.new(1,-24,0,25),UDim2.fromOffset(14,43),16)
 local coinLabel=label(hud,"Coin: --",UDim2.new(1,-24,0,25),UDim2.fromOffset(14,72),15,Color3.fromRGB(120,220,255))
 local throw=button(gui,"THROW",UDim2.fromOffset(190,58),UDim2.new(0.5,-95,1,-88),Color3.fromRGB(45,170,115),function() Action:FireServer("Throw") end)
-local nav=Instance.new("Frame"); nav.Size=UDim2.fromOffset(150,290); nav.Position=UDim2.new(1,-168,0.5,-145); nav.BackgroundTransparency=1; nav.Parent=gui
+local nav=Instance.new("Frame"); nav.Size=UDim2.fromOffset(150,350); nav.Position=UDim2.new(1,-168,0.5,-145); nav.BackgroundTransparency=1; nav.Parent=gui
 local shop=panel("CoinShop",UDim2.fromOffset(430,440),UDim2.new(0.5,-215,0.5,-220))
 local training=panel("TrainingShop",UDim2.fromOffset(430,440),UDim2.new(0.5,-215,0.5,-220))
 local petsPanel=panel("Pets",UDim2.fromOffset(500,460),UDim2.new(0.5,-250,0.5,-230))
-local function closeAll() shop.Visible=false; training.Visible=false; petsPanel.Visible=false end
+local questPanel=panel("DailyQuests",UDim2.fromOffset(470,440),UDim2.new(0.5,-235,0.5,-220))
+local rebirthPanel=panel("Rebirth",UDim2.fromOffset(430,300),UDim2.new(0.5,-215,0.5,-150))
+local function closeAll() shop.Visible=false; training.Visible=false; petsPanel.Visible=false; questPanel.Visible=false; rebirthPanel.Visible=false end
 button(nav,"COIN SHOP",UDim2.fromOffset(145,42),UDim2.fromOffset(0,0),nil,function() closeAll(); shop.Visible=true end)
 button(nav,"TRAINING",UDim2.fromOffset(145,42),UDim2.fromOffset(0,50),nil,function() closeAll(); training.Visible=true end)
 button(nav,"PETS / PLOT",UDim2.fromOffset(145,42),UDim2.fromOffset(0,100),nil,function() closeAll(); petsPanel.Visible=true end)
 button(nav,"RETURN",UDim2.fromOffset(145,42),UDim2.fromOffset(0,150),Color3.fromRGB(45,145,100),function() Action:FireServer("ReturnToPlot") end)
 button(nav,"PET HEIST",UDim2.fromOffset(145,42),UDim2.fromOffset(0,200),Color3.fromRGB(170,65,75),function() Action:FireServer("Heist") end)
+button(nav,"DAILY QUESTS",UDim2.fromOffset(145,42),UDim2.fromOffset(0,250),Color3.fromRGB(110,90,175),function() closeAll(); questPanel.Visible=true end)
+button(nav,"REBIRTH",UDim2.fromOffset(145,42),UDim2.fromOffset(0,300),Color3.fromRGB(190,125,45),function() closeAll(); rebirthPanel.Visible=true end)
 local function clearRows(frame)
 	for _,child in ipairs(frame:GetChildren()) do if child:GetAttribute("DynamicRow") then child:Destroy() end end
 end
@@ -42,6 +46,7 @@ local function header(frame,title)
 	button(frame,"X",UDim2.fromOffset(34,32),UDim2.new(1,-46,0,10),Color3.fromRGB(130,55,65),function() frame.Visible=false end)
 end
 header(shop,"Coin Market"); header(training,"Training Machines"); header(petsPanel,"Your Pet Collection")
+header(questPanel,"Daily Quests"); header(rebirthPanel,"Rebirth & Permanent Boost")
 local function scroll(frame,y)
 	local s=Instance.new("ScrollingFrame"); s.Size=UDim2.new(1,-28,1,-y-14); s.Position=UDim2.fromOffset(14,y); s.BackgroundTransparency=1; s.BorderSizePixel=0; s.ScrollBarThickness=5; s.CanvasSize=UDim2.new(); s.Parent=frame
 	local layout=Instance.new("UIListLayout"); layout.Padding=UDim.new(0,8); layout.Parent=s
@@ -49,6 +54,9 @@ local function scroll(frame,y)
 	return s
 end
 local coinList=scroll(shop,58); local machineList=scroll(training,58); local petList=scroll(petsPanel,58)
+local questList=scroll(questPanel,58)
+local rebirthInfo=label(rebirthPanel,"",UDim2.new(1,-36,0,120),UDim2.fromOffset(18,65),16,Color3.fromRGB(230,220,190))
+local rebirthButton=button(rebirthPanel,"REBIRTH NOW",UDim2.new(1,-36,0,54),UDim2.fromOffset(18,220),Color3.fromRGB(190,125,45),function() Action:FireServer("Rebirth") end)
 local function row(parent,title,desc,actionText,color,callback)
 	local f=Instance.new("Frame"); f:SetAttribute("DynamicRow",true); f.Size=UDim2.new(1,-8,0,70); f.BackgroundColor3=Color3.fromRGB(36,45,65); f.Parent=parent; corner(f,10)
 	label(f,title,UDim2.new(0.62,0,0,27),UDim2.fromOffset(12,7),15)
@@ -60,7 +68,12 @@ local function refresh()
 	cashLabel.Text="Coins: "..tostring(math.floor(data.Cash))
 	powerLabel.Text="Throw Power: "..tostring(math.floor(data.Power))
 	local coin=Config.Coins[data.EquippedCoin]; coinLabel.Text="Coin: "..(coin and coin.Name or "--").." • "..tostring(data.CurrentWorld or "Meadow")
-	clearRows(coinList); clearRows(machineList); clearRows(petList)
+	clearRows(coinList); clearRows(machineList); clearRows(petList); clearRows(questList)
+	local rebirths=tonumber(data.Rebirths) or 0
+	local cashNeed=math.floor(100000 * (2 ^ rebirths))
+	local powerNeed=math.floor(500 * (1.8 ^ rebirths))
+	rebirthInfo.Text=("Rebirths: %d / 25\nPermanent bonus: x%.2f luck & pet income\nNext requirement: %s Coins + %s Power\nPets and coins stay; cash, power, machines and worlds reset."):format(rebirths,1.5^rebirths,cashNeed,powerNeed)
+	rebirthButton.Text=rebirths>=25 and "MAX REBIRTH" or "REBIRTH • "..tostring(cashNeed).." Coins"
 	for id,c in pairs(Config.Coins) do
 		local owned=data.Coins[id]==true
 		row(coinList,c.Name,"Luck x"..c.Luck.." • "..c.Rarity,owned and (data.EquippedCoin==id and "EQUIPPED" or "EQUIP") or ("BUY "..c.Price),c.Color,function()
@@ -71,6 +84,14 @@ local function refresh()
 		local owned=data.Machines[id]==true; local level=data.MachineLevels[id] or 0
 		row(machineList,m.Name,owned and ("Level "..level.." • +"..m.PowerPerTrain.." power") or ("+"..m.PowerPerTrain.." power / train"),owned and "TRAIN" or ("BUY "..m.Price),m.Color,function()
 			Action:FireServer(owned and "Train" or "BuyMachine",id)
+		end)
+	end
+	for _,quest in ipairs(Config.DailyQuests) do
+		local qdata=data.DailyQuests or {}
+		local progress=math.min(quest.Goal,tonumber((qdata.Progress or {})[quest.Id]) or 0)
+		local claimed=(qdata.Claimed or {})[quest.Id]==true
+		row(questList,quest.Name,quest.Description.." • "..progress.."/"..quest.Goal,claimed and "CLAIMED" or (progress>=quest.Goal and "CLAIM" or "IN PROGRESS"),Color3.fromRGB(115,100,180),function()
+			if progress>=quest.Goal and not claimed then Action:FireServer("ClaimQuest",quest.Id) end
 		end)
 	end
 	for _,pet in ipairs(data.Pets) do

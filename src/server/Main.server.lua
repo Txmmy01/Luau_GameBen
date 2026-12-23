@@ -10,6 +10,8 @@ local PetService = require(script.Parent.PetService)
 local CoinService = require(script.Parent.CoinService)
 local TrainingService = require(script.Parent.TrainingService)
 local HeistService = require(script.Parent.HeistService)
+local QuestService = require(script.Parent.QuestService)
+local RebirthService = require(script.Parent.RebirthService)
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
 remotes.Name, remotes.Parent = "Remotes", ReplicatedStorage
@@ -74,12 +76,15 @@ for _, core in ipairs(workspace.TrainingStations:GetChildren()) do
 	end
 end
 HeistService.Init(DataService,PetService,PlotService,Notify,pushState)
+QuestService.Init(DataService,Notify,pushState)
+RebirthService.Init(DataService,Notify,pushState)
 
 local function onPlayer(player)
 	task.spawn(function()
 		local deadline=os.clock()+20
 		while not DataService.Get(player) and os.clock()<deadline and player.Parent do task.wait(0.1) end
 		local data=DataService.Get(player); if not data then return end
+		QuestService.Ensure(data)
 		local plot=PlotService.Assign(player,data)
 		player:SetAttribute("ThrowReady",true)
 		if plot then
@@ -134,6 +139,10 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 		TrainingService.Train(player,payload)
 	elseif action=="Heist" then
 		task.spawn(HeistService.Start,player)
+	elseif action=="ClaimQuest" and type(payload)=="string" then
+		QuestService.Claim(player,payload)
+	elseif action=="Rebirth" then
+		RebirthService.Rebirth(player)
 	elseif action=="ReturnToPlot" then
 		local position=PlotService.GetReturnPosition(player)
 		local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")

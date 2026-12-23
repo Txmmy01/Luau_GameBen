@@ -63,6 +63,13 @@ Config.Machines = {
 	Astral = {Name="Astral Forge", Price=4000000, PowerPerTrain=160, MaxLevel=800, Color=Color3.fromRGB(80,235,220)},
 }
 
+Config.DailyQuests = {
+	{Id="Throws", Name="Coin Collector", Description="Wirf 10 Münzen", Goal=10, RewardCash=2500, RewardPower=5},
+	{Id="Collect", Name="Pet Hunter", Description="Sammle 3 Pets", Goal=3, RewardCash=5000, RewardPower=10},
+	{Id="Train", Name="Training Routine", Description="Trainiere 5-mal", Goal=5, RewardCash=4000, RewardPower=15},
+	{Id="Earned", Name="Money Maker", Description="Verdiene 10.000 Coins", Goal=10000, RewardCash=7500, RewardPower=20},
+}
+
 Config.Worlds = {
 	{Id="Meadow", Name="Coin Meadow", RequiredPower=0, Multiplier=1},
 	{Id="Desert", Name="Sunken Dunes", RequiredPower=250, Multiplier=1.5},

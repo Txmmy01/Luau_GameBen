@@ -1,5 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local QuestService = require(script.Parent.QuestService)
+local RebirthService = require(script.Parent.RebirthService)
 local CoinService = {}
 local DataService, PlotService, PetService, Notify, PushState
 local activeThrows = {}
@@ -48,10 +50,13 @@ function CoinService.Throw(player)
 	for _, world in ipairs(Config.Worlds) do
 		if world.Id == data.CurrentWorld then worldMultiplier = world.Multiplier break end
 	end
-	local pet = PetService.Roll(coin.Luck * worldMultiplier)
-	pet.Income = math.floor(pet.Income * worldMultiplier)
+	local rebirthMultiplier = RebirthService.GetMultiplier(data.Rebirths)
+	local pet = PetService.Roll(coin.Luck * worldMultiplier * rebirthMultiplier)
+	pet.Income = math.floor(pet.Income * worldMultiplier * rebirthMultiplier)
 	pet.Value = math.floor(pet.Value * worldMultiplier)
 	table.insert(data.Pets, pet)
+	QuestService.Add(player, "Throws", 1)
+	QuestService.Add(player, "Collect", 1)
 	data.Stats.Throws += 1
 	data.Stats.Distance = math.max(data.Stats.Distance, distance)
 	Notify:FireClient(player, "roll", {Pet=pet, Distance=math.floor(distance), Coin=coin.Name})

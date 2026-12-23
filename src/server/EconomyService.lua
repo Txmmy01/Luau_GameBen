@@ -1,5 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local QuestService = require(script.Parent.QuestService)
+local RebirthService = require(script.Parent.RebirthService)
 local EconomyService = {}
 local DataService, Notify, PushState
 
@@ -16,8 +18,10 @@ function EconomyService.Init(dataService, notify, pushState)
 					if placed[pet.Id] then income += tonumber(pet.Income) or 0 end
 				end
 				if income > 0 then
-					local amount = math.floor(income * Config.IncomeTickSeconds)
+					local multiplier = RebirthService.GetMultiplier(data.Rebirths)
+					local amount = math.floor(income * Config.IncomeTickSeconds * multiplier)
 					data.Cash += amount
+					QuestService.Add(player, "Earned", amount)
 					Notify:FireClient(player, "income", amount)
 					PushState(player)
 				end

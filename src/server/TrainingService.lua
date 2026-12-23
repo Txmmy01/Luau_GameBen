@@ -1,5 +1,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local QuestService = require(script.Parent.QuestService)
 local TrainingService = {}
 local DataService, EconomyService, Notify, PushState
 
@@ -33,6 +34,7 @@ function TrainingService.Train(player, machineId)
 	local price = math.floor(machine.Price * (0.18 + level * 0.12))
 	if not EconomyService.Spend(data,price) then Notify:FireClient(player,"error","Training kostet "..price.." Coins"); return end
 	data.MachineLevels[machineId] = level + 1
+	QuestService.Add(player, "Train", 1)
 	local gain = machine.PowerPerTrain * (1 + math.floor(level / 10) * 0.25)
 	data.Power += math.floor(gain)
 	Notify:FireClient(player,"train",{Gain=math.floor(gain),Power=data.Power,Level=level+1})
