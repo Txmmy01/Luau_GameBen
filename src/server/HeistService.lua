@@ -84,7 +84,7 @@ function HeistService.Start(player)
 		escaped = (root.Position - startPosition).Magnitude >= distance * 0.7
 	end
 
-	if escaped and target.Player.Parent then
+	if escaped and player.Parent and target.Player.Parent and DataService.Get(player) then
 		local victimData = DataService.Get(target.Player)
 		if victimData and PetService.Find(victimData, target.Pet.Id) then
 			local clone = Util.deepCopy(target.Pet)
@@ -104,18 +104,18 @@ function HeistService.Start(player)
 		else
 			Notify:FireClient(player, "error", "Das Ziel-Pet ist nicht mehr verfügbar.")
 		end
-	elseif caught then
+	elseif caught and player.Parent and DataService.Get(player) then
 		data.Stats.HeistsCaught += 1
 		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 		if humanoid then humanoid.Health = 0 end
 		Notify:FireClient(player, "error", "Der Polizist hat dich erwischt! Diebstahl fehlgeschlagen.")
-	else
+	elseif player.Parent then
 		Notify:FireClient(player, "error", "Die Flucht ist gescheitert.")
 	end
 
 	if guard.Parent then guard:Destroy() end
 	active[player] = nil
-	PushState(player)
+	if player.Parent then PushState(player) end
 end
 
 function HeistService.Cancel(player)
