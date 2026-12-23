@@ -35,7 +35,7 @@ function PetProgressionService.Upgrade(player,petId)
 	PushState(player)
 end
 function PetProgressionService.Evolve(player,petId)
-	local data=DataService.Get(player); local pet,index=data and find(data,petId)
+	local data=DataService.Get(player); local pet,index\n\tif data then pet,index=find(data,petId) end
 	if not pet or isPlaced(data,petId) or (tonumber(pet.Level) or 1)<10 then Notify:FireClient(player,"error","Benötigt Level 10 und muss im Inventar sein."); return end
 	local duplicateIndex
 	for i,other in ipairs(data.Pets) do if i~=index and other.Name==pet.Name and not isPlaced(data,other.Id) then duplicateIndex=i break end end

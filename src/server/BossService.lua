@@ -2,7 +2,7 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local BossService = {}
 local DataService,Notify,PushState
-local boss,health,maxHealth,lastHit={},nil,nil,{}
+local boss,health,maxHealth,lastHit=nil,nil,nil,{}
 local function spawnBoss()
 	if boss then boss:Destroy() end
 	local model=Instance.new("Model"); model.Name="WorldBoss_Golem"
