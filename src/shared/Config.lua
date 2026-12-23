@@ -9,6 +9,8 @@ Config.PlotSlots = 12
 Config.AutoSaveSeconds = 90
 Config.IncomeTickSeconds = 5
 Config.ActionCooldown = 0.35
+Config.PremiumProducts = {CashSmall = 0, CashLarge = 0}
+Config.Eggs = {Meadow = 250, Desert = 2500, Frost = 18000, Neon = 125000, Cosmic = 900000}
 Config.MaxThrowDistance = 3000
 Config.HeistBaseSpeed = 17
 

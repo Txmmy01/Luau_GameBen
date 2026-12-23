@@ -18,6 +18,10 @@ Coinbound is a modular Roblox experience built in Luau. Its core loop is:
 - Daily quests with server-tracked progress and claimable rewards.
 - Rebirth progression with escalating requirements and permanent luck/income multipliers.
 - Permanent achievements with server-validated milestones and claimable rewards.
+- Two-player pet trading with server-owned offers, accept/cancel, and inventory revalidation.
+- Pet levels, income scaling, duplicate-based evolution, and five world-themed egg purchases.
+- Shared world boss encounter with server-validated proximity, damage, and rewards.
+- Premium developer-product shop hooks for coin packs (IDs configured in Creator Dashboard).
 - Client HUD, shops, pet inventory, result toasts, and rarity-colored reward panels.
 
 ## Build in Roblox Studio

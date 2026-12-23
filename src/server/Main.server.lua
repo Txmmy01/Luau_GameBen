@@ -13,6 +13,10 @@ local HeistService = require(script.Parent.HeistService)
 local QuestService = require(script.Parent.QuestService)
 local RebirthService = require(script.Parent.RebirthService)
 local AchievementService = require(script.Parent.AchievementService)
+local TradeService = require(script.Parent.TradeService)
+local PetProgressionService = require(script.Parent.PetProgressionService)
+local BossService = require(script.Parent.BossService)
+local PremiumService = require(script.Parent.PremiumService)
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
 remotes.Name, remotes.Parent = "Remotes", ReplicatedStorage
@@ -80,6 +84,10 @@ HeistService.Init(DataService,PetService,PlotService,Notify,pushState)
 QuestService.Init(DataService,Notify,pushState)
 RebirthService.Init(DataService,Notify,pushState)
 AchievementService.Init(DataService,Notify,pushState)
+TradeService.Init(DataService,Notify,pushState)
+PetProgressionService.Init(DataService,Notify,pushState)
+BossService.Init(DataService,Notify,pushState)
+PremiumService.Init(DataService,Notify,pushState)
 
 local function onPlayer(player)
 	task.spawn(function()
@@ -107,7 +115,7 @@ local function onPlayer(player)
 end
 Players.PlayerAdded:Connect(onPlayer)
 Players.PlayerRemoving:Connect(function(player)
-	PlotService.Release(player); CoinService.Clear(player); HeistService.Cancel(player); lastAction[player]=nil
+	PlotService.Release(player); CoinService.Clear(player); HeistService.Cancel(player); TradeService.Remove(player); lastAction[player]=nil
 end)
 for _,player in ipairs(Players:GetPlayers()) do onPlayer(player) end
 
@@ -157,6 +165,20 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 		else
 			Notify:FireClient(player,"error","Du bist noch nicht an deinem Plot.")
 		end
+	elseif action=="TradeRequest" and type(payload)=="number" then
+		TradeService.Request(player,payload)
+	elseif action=="TradeAction" and type(payload)=="table" then
+		TradeService.Respond(player,payload)
+	elseif action=="HatchEgg" and type(payload)=="string" then
+		PetProgressionService.Hatch(player,payload)
+	elseif action=="UpgradePet" and type(payload)=="string" then
+		PetProgressionService.Upgrade(player,payload)
+	elseif action=="EvolvePet" and type(payload)=="string" then
+		PetProgressionService.Evolve(player,payload)
+	elseif action=="BossAttack" then
+		BossService.Attack(player)
+	elseif action=="PremiumPurchase" and type(payload)=="string" then
+		PremiumService.Prompt(player,payload)
 	elseif action=="UnlockWorld" and type(payload)=="string" then
 		for _,world in ipairs(Config.Worlds) do
 			if world.Id==payload and data.Power>=world.RequiredPower then data.UnlockedWorlds[payload]=true; Notify:FireClient(player,"success",world.Name.." freigeschaltet"); pushState(player) end
