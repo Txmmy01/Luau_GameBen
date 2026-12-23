@@ -43,4 +43,4 @@ See [docs/SETUP.md](docs/SETUP.md) for additional setup and implementation notes
 
 ## Important status note
 
-The repository contains an implemented, playable core and procedural placeholder art. It has **not** been run inside Roblox Studio in this session. Before public release, run Studio multiplayer tests, verify DataStore access in a published test universe, and tune the economy. Custom pet rigs/textures/animations, authored environment art, audio, localization, and final economy balancing remain future content. Premium product IDs must be configured before paid purchases are enabled.
+The repository contains an implemented, playable core and procedural pet rigs with rarity visuals. It has **not** been run inside Roblox Studio in this session. Before public release, run Studio multiplayer tests, verify DataStore access in a published test universe, and tune the economy. Custom pet rigs/textures/animations, authored environment art, audio, localization, and final economy balancing remain future content. Premium product IDs must be configured before paid purchases are enabled.

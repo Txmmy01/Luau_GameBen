@@ -1,6 +1,7 @@
 local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local PetModels = require(ReplicatedStorage.Shared.PetModels)
 local PlotService = {}
 local plots = {}
 local petModels = {}
@@ -14,19 +15,7 @@ local function makePart(parent, name, size, cf, color, material)
 end
 
 local function petModel(pet, parent)
-	local model = Instance.new("Model"); model.Name = pet.Name; model.Parent = parent
-	local storedColor = pet.Color
-	local color = typeof(storedColor) == "Color3" and storedColor
-		or (type(storedColor) == "table" and Color3.new(storedColor.R or 1, storedColor.G or 1, storedColor.B or 1))
-		or Color3.new(1,1,1)
-	local body = makePart(model, "Body", Vector3.new(3,3,3), CFrame.new(), color, Enum.Material.Neon)
-	body.Shape = pet.Shape == "Ball" and Enum.PartType.Ball or Enum.PartType.Block
-	local eyeColor = Color3.fromRGB(20,25,35)
-	for _, x in ipairs({-0.65,0.65}) do
-		local eye = makePart(model, "Eye", Vector3.new(0.35,0.35,0.2), CFrame.new(x,0.35,-1.38), eyeColor)
-	end
-	model.PrimaryPart = body
-	return model
+	return PetModels.Build(pet, parent)
 end
 
 function PlotService.Init()
