@@ -16,7 +16,7 @@ end
 function WorldService.Init()
 	root = Workspace:FindFirstChild("CoinboundWorld") or Instance.new("Folder")
 	root.Name, root.Parent = "CoinboundWorld", Workspace
-	part(root, "MainGround", Vector3.new(900, 2, 900), Vector3.new(0, -2, 0), Color3.fromRGB(75, 145, 90), Enum.Material.Grass)
+	part(root, "MainGround", Vector3.new(1800, 2, 1800), Vector3.new(0, -2, 0), Color3.fromRGB(75, 145, 90), Enum.Material.Grass)
 	local spawn = Instance.new("SpawnLocation")
 	spawn.Name, spawn.Size, spawn.Position = "CoinboundSpawn", Vector3.new(18, 1, 18), Vector3.new(0, 1, 0)
 	spawn.Anchored, spawn.Neutral, spawn.Parent = true, true, root
