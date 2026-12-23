@@ -68,6 +68,7 @@ function TradeService.Request(player, targetUserId)
 	message(target,"tradeRequest",{From=player.Name,Id=session.Id})
 	message(player,"trade",{Id=session.Id,Other=target.Name,Offered={},TheirOffer={},Accepted=false,TheirAccepted=false})
 	message(player,"success","Handelsanfrage gesendet.")
+	task.delay(60,function() if sessions[session.Id] then close(session,"Handelsanfrage abgelaufen.") end end)
 end
 function TradeService.Respond(player, payload)
 	if type(payload)~="table" then return end
