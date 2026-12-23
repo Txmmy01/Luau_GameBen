@@ -83,7 +83,8 @@ local function onPlayer(player)
 		local plot=PlotService.Assign(player,data)
 		player:SetAttribute("ThrowReady",true)
 		if plot then
-			local spawn=Instance.new("Part"); spawn.Name="PlotSpawn"; spawn.Size=Vector3.new(5,1,5); spawn.Transparency=1; spawn.CanCollide=false; spawn.Anchored=true; spawn.Position=Vector3.new(plot.X,3,plot.Z+35); spawn.Parent=plot.Model
+			local spawn=plot.Model:FindFirstChild("PlotSpawn") or Instance.new("Part")
+			spawn.Name="PlotSpawn"; spawn.Size=Vector3.new(5,1,5); spawn.Transparency=1; spawn.CanCollide=false; spawn.Anchored=true; spawn.Position=Vector3.new(plot.X,3,plot.Z+35); spawn.Parent=plot.Model
 			player.CharacterAdded:Connect(function(character)
 				task.wait(0.25)
 				local root=character:FindFirstChild("HumanoidRootPart")

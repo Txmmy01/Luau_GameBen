@@ -54,6 +54,7 @@ function DataService.Load(player)
 		player:Kick("Deine Daten konnten nicht geladen werden. Bitte versuche es erneut.")
 		return nil
 	end
+	if not player.Parent then return nil end
 	cache[player] = normalize(loaded)
 	return cache[player]
 end
@@ -63,7 +64,11 @@ function DataService.GetAll() return cache end
 
 function DataService.Save(player)
 	local data = cache[player]
-	if not data or saving[player] then return false end
+	if not data then return false end
+	while saving[player] do
+		task.wait(0.1)
+		if not cache[player] then return false end
+	end
 	saving[player] = true
 	local snapshot = Util.deepCopy(data)
 	local key = "Player_" .. player.UserId
