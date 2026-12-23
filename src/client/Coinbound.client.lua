@@ -46,7 +46,7 @@ local function header(frame,title)
 	button(frame,"X",UDim2.fromOffset(34,32),UDim2.new(1,-46,0,10),Color3.fromRGB(130,55,65),function() frame.Visible=false end)
 end
 header(shop,"Coin Market"); header(training,"Training Machines"); header(petsPanel,"Your Pet Collection")
-header(questPanel,"Daily Quests"); header(rebirthPanel,"Rebirth & Permanent Boost")
+header(questPanel,"Daily Quests & Achievements"); header(rebirthPanel,"Rebirth & Permanent Boost")
 local function scroll(frame,y)
 	local s=Instance.new("ScrollingFrame"); s.Size=UDim2.new(1,-28,1,-y-14); s.Position=UDim2.fromOffset(14,y); s.BackgroundTransparency=1; s.BorderSizePixel=0; s.ScrollBarThickness=5; s.CanvasSize=UDim2.new(); s.Parent=frame
 	local layout=Instance.new("UIListLayout"); layout.Padding=UDim.new(0,8); layout.Parent=s
@@ -92,6 +92,13 @@ local function refresh()
 		local claimed=(qdata.Claimed or {})[quest.Id]==true
 		row(questList,quest.Name,quest.Description.." • "..progress.."/"..quest.Goal,claimed and "CLAIMED" or (progress>=quest.Goal and "CLAIM" or "IN PROGRESS"),Color3.fromRGB(115,100,180),function()
 			if progress>=quest.Goal and not claimed then Action:FireServer("ClaimQuest",quest.Id) end
+		end)
+	end
+	for _,achievement in ipairs(Config.Achievements) do
+		local claimed=(data.AchievementsClaimed or {})[achievement.Id]==true
+		local progress=math.min(achievement.Goal,tonumber(achievement.Metric=="Pets" and #data.Pets or achievement.Metric=="Rebirths" and data.Rebirths or (data.Stats or {})[achievement.Metric]) or 0)
+		row(questList,"★ "..achievement.Name,achievement.Description.." • "..progress.."/"..achievement.Goal,claimed and "CLAIMED" or (progress>=achievement.Goal and "CLAIM" or "LOCKED"),Color3.fromRGB(180,145,65),function()
+			if progress>=achievement.Goal and not claimed then Action:FireServer("ClaimAchievement",achievement.Id) end
 		end)
 	end
 	for _,pet in ipairs(data.Pets) do

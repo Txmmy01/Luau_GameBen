@@ -17,6 +17,7 @@ Coinbound is a modular Roblox experience built in Luau. Its core loop is:
 - Multiplayer pet heists with a procedural police character that pursues the thief.
 - Daily quests with server-tracked progress and claimable rewards.
 - Rebirth progression with escalating requirements and permanent luck/income multipliers.
+- Permanent achievements with server-validated milestones and claimable rewards.
 - Client HUD, shops, pet inventory, result toasts, and rarity-colored reward panels.
 
 ## Build in Roblox Studio

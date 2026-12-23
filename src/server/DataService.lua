@@ -12,7 +12,7 @@ local saving = {}
 
 local TEMPLATE = {
 	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower, CurrentWorld = "Meadow", Rebirths = 0,
-	DailyQuests = {Day = "", Progress = {}, Claimed = {}},
+	DailyQuests = {Day = "", Progress = {}, Claimed = {}}, AchievementsClaimed = {},
 	Coins = {Starter = true}, EquippedCoin = "Starter", Pets = {}, PlacedPets = {},
 	Machines = {}, MachineLevels = {}, UnlockedWorlds = {Meadow = true},
 	Stats = {Throws = 0, Distance = 0, HeistsEscaped = 0, HeistsCaught = 0},
@@ -29,6 +29,7 @@ local function normalize(data)
 	if type(data.DailyQuests) ~= "table" then data.DailyQuests = Util.deepCopy(TEMPLATE.DailyQuests) end
 	if type(data.DailyQuests.Progress) ~= "table" then data.DailyQuests.Progress = {} end
 	if type(data.DailyQuests.Claimed) ~= "table" then data.DailyQuests.Claimed = {} end
+	if type(data.AchievementsClaimed) ~= "table" then data.AchievementsClaimed = {} end
 	if type(data.CurrentWorld) ~= "string" then data.CurrentWorld = "Meadow" end
 	if type(data.Coins) ~= "table" then data.Coins = {Starter = true} end
 	if type(data.Pets) ~= "table" then data.Pets = {} end

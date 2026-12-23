@@ -70,6 +70,14 @@ Config.DailyQuests = {
 	{Id="Earned", Name="Money Maker", Description="Verdiene 10.000 Coins", Goal=10000, RewardCash=7500, RewardPower=20},
 }
 
+Config.Achievements = {
+	{Id="FirstThrow", Name="First Flight", Description="Wirf deine erste Münze", Metric="Throws", Goal=1, RewardCash=1000, RewardPower=5},
+	{Id="Throw100", Name="Coin Addict", Description="Wirf 100 Münzen", Metric="Throws", Goal=100, RewardCash=10000, RewardPower=25},
+	{Id="PetCollector", Name="Pet Collector", Description="Besitze 25 Pets", Metric="Pets", Goal=25, RewardCash=25000, RewardPower=50},
+	{Id="LongThrow", Name="Long Distance", Description="Erreiche 1.000 Studs Wurfweite", Metric="Distance", Goal=1000, RewardCash=10000, RewardPower=50},
+	{Id="FirstRebirth", Name="A New Beginning", Description="Führe deinen ersten Rebirth aus", Metric="Rebirths", Goal=1, RewardCash=25000, RewardPower=100},
+}
+
 Config.Worlds = {
 	{Id="Meadow", Name="Coin Meadow", RequiredPower=0, Multiplier=1},
 	{Id="Desert", Name="Sunken Dunes", RequiredPower=250, Multiplier=1.5},

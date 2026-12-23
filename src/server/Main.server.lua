@@ -12,6 +12,7 @@ local TrainingService = require(script.Parent.TrainingService)
 local HeistService = require(script.Parent.HeistService)
 local QuestService = require(script.Parent.QuestService)
 local RebirthService = require(script.Parent.RebirthService)
+local AchievementService = require(script.Parent.AchievementService)
 
 local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
 remotes.Name, remotes.Parent = "Remotes", ReplicatedStorage
@@ -78,6 +79,7 @@ end
 HeistService.Init(DataService,PetService,PlotService,Notify,pushState)
 QuestService.Init(DataService,Notify,pushState)
 RebirthService.Init(DataService,Notify,pushState)
+AchievementService.Init(DataService,Notify,pushState)
 
 local function onPlayer(player)
 	task.spawn(function()
@@ -141,6 +143,8 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 		task.spawn(HeistService.Start,player)
 	elseif action=="ClaimQuest" and type(payload)=="string" then
 		QuestService.Claim(player,payload)
+	elseif action=="ClaimAchievement" and type(payload)=="string" then
+		AchievementService.Claim(player,payload)
 	elseif action=="Rebirth" then
 		RebirthService.Rebirth(player)
 	elseif action=="ReturnToPlot" then
