@@ -9,7 +9,6 @@ local Store = DataStoreService:GetDataStore(Config.DataStoreName)
 local DataService = {}
 local cache = {}
 local saving = {}
-local leaving = {}
 
 local TEMPLATE = {
 	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower, CurrentWorld = "Meadow", Rebirths = 0,
@@ -96,11 +95,10 @@ function DataService.Save(player)
 end
 
 function DataService.Remove(player)
-	leaving[player] = true
+	if not cache[player] then return end
 	while saving[player] do task.wait(0.1) end
 	if DataService.Save(player) then
 		cache[player] = nil
-		leaving[player] = nil
 		return
 	end
 
@@ -112,7 +110,6 @@ function DataService.Remove(player)
 			task.wait(math.min(10 * attempt, 60))
 			if DataService.Save(player) then
 				cache[player] = nil
-				leaving[player] = nil
 				return
 			end
 		end
