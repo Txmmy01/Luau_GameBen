@@ -80,6 +80,7 @@ function DataService.Save(player)
 end
 
 function DataService.Remove(player)
+	while saving[player] do task.wait(0.1) end
 	DataService.Save(player)
 	cache[player] = nil
 end

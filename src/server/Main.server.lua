@@ -64,6 +64,15 @@ end
 EconomyService.Init(DataService,Notify,pushState)
 CoinService.Init(DataService,PlotService,PetService,Notify,pushState)
 TrainingService.Init(DataService,EconomyService,Notify,pushState)
+for _, core in ipairs(workspace.TrainingStations:GetChildren()) do
+	if core.Name:sub(-5) == "_Core" then
+		local prompt = core:FindFirstChildOfClass("ProximityPrompt")
+		local machineId = core:GetAttribute("MachineId")
+		if prompt and type(machineId) == "string" then
+			prompt.Triggered:Connect(function(player) TrainingService.Train(player, machineId) end)
+		end
+	end
+end
 HeistService.Init(DataService,PetService,PlotService,Notify,pushState)
 
 local function onPlayer(player)
