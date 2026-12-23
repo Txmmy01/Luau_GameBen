@@ -8,6 +8,7 @@ local Store = DataStoreService:GetDataStore(Config.DataStoreName)
 
 local DataService = {}
 local cache = {}
+local saving = {}
 
 local TEMPLATE = {
 	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower,
@@ -30,6 +31,9 @@ local function normalize(data)
 	if type(data.MachineLevels) ~= "table" then data.MachineLevels = {} end
 	if type(data.UnlockedWorlds) ~= "table" then data.UnlockedWorlds = {Meadow = true} end
 	if type(data.Stats) ~= "table" then data.Stats = Util.deepCopy(TEMPLATE.Stats) end
+	for stat, defaultValue in pairs(TEMPLATE.Stats) do
+		data.Stats[stat] = tonumber(data.Stats[stat]) or defaultValue
+	end
 	data.Coins.Starter = true
 	if not data.Coins[data.EquippedCoin] then data.EquippedCoin = "Starter" end
 	return data
@@ -38,11 +42,16 @@ end
 function DataService.Load(player)
 	local key = "Player_" .. player.UserId
 	local loaded
+	local loadSucceeded = false
 	for attempt = 1, 3 do
 		local ok, result = pcall(function() return Store:GetAsync(key) end)
-		if ok then loaded = result break end
+		if ok then loaded = result; loadSucceeded = true; break end
 		warn(("Data load %s attempt %d: %s"):format(player.Name, attempt, tostring(result)))
 		task.wait(attempt * 2)
+	end
+	if not loadSucceeded then
+		player:Kick("Deine Daten konnten nicht geladen werden. Bitte versuche es erneut.")
+		return nil
 	end
 	cache[player] = normalize(loaded)
 	return cache[player]
@@ -53,17 +62,19 @@ function DataService.GetAll() return cache end
 
 function DataService.Save(player)
 	local data = cache[player]
-	if not data then return false end
+	if not data or saving[player] then return false end
+	saving[player] = true
 	local snapshot = Util.deepCopy(data)
 	local key = "Player_" .. player.UserId
 	for attempt = 1, 3 do
 		local ok, err = pcall(function()
 			Store:UpdateAsync(key, function() return snapshot end)
 		end)
-		if ok then return true end
+		if ok then saving[player] = nil; return true end
 		warn(("Data save %s attempt %d: %s"):format(player.Name, attempt, tostring(err)))
 		task.wait(attempt * 2)
 	end
+	saving[player] = nil
 	return false
 end
 

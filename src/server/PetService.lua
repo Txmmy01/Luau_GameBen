@@ -23,6 +23,8 @@ function PetService.Roll(luck, rng)
 	if #pool == 0 then pool = {Config.Pets[1]} end
 	local source = pool[rng:NextInteger(1,#pool)]
 	local result = Util.deepCopy(source)
+	-- DataStoreService does not serialize Color3 values; store plain numeric channels.
+	result.Color = {R = source.Color.R, G = source.Color.G, B = source.Color.B}
 	result.Id = Util.newId()
 	result.ObtainedAt = os.time()
 	return result
