@@ -9,7 +9,7 @@ Config.PlotSlots = 12
 Config.AutoSaveSeconds = 90
 Config.IncomeTickSeconds = 5
 Config.ActionCooldown = 0.35
-Config.MaxThrowDistance = 650
+Config.MaxThrowDistance = 3000
 Config.HeistBaseSpeed = 17
 
 Config.Rarities = {
@@ -25,17 +25,24 @@ Config.Rarities = {
 Config.Pets = {
 	{Name="Mossling", Rarity="Common", Income=1, Value=25, Shape="Ball", Color=Color3.fromRGB(100,190,110)},
 	{Name="Pebble Pup", Rarity="Common", Income=2, Value=40, Shape="Block", Color=Color3.fromRGB(145,135,125)},
+	{Name="Bramble Boar", Rarity="Common", Income=3, Value=55, Shape="Block", Color=Color3.fromRGB(115,145,85)},
 	{Name="Cloud Chick", Rarity="Uncommon", Income=5, Value=120, Shape="Ball", Color=Color3.fromRGB(220,235,255)},
 	{Name="Ember Fox", Rarity="Uncommon", Income=7, Value=180, Shape="Ball", Color=Color3.fromRGB(255,125,65)},
+	{Name="Moon Moth", Rarity="Uncommon", Income=9, Value=240, Shape="Ball", Color=Color3.fromRGB(180,175,255)},
 	{Name="Tide Turtle", Rarity="Rare", Income=18, Value=650, Shape="Block", Color=Color3.fromRGB(60,175,210)},
 	{Name="Neon Mantis", Rarity="Rare", Income=25, Value=900, Shape="Block", Color=Color3.fromRGB(120,255,90)},
+	{Name="Frost Lynx", Rarity="Rare", Income=32, Value=1200, Shape="Ball", Color=Color3.fromRGB(150,220,255)},
 	{Name="Prism Stag", Rarity="Epic", Income=65, Value=3500, Shape="Ball", Color=Color3.fromRGB(185,100,255)},
 	{Name="Solar Serpent", Rarity="Epic", Income=90, Value=5000, Shape="Ball", Color=Color3.fromRGB(255,175,55)},
+	{Name="Storm Golem", Rarity="Epic", Income=125, Value=7200, Shape="Block", Color=Color3.fromRGB(110,150,255)},
 	{Name="Crown Griffin", Rarity="Legendary", Income=260, Value=18000, Shape="Ball", Color=Color3.fromRGB(255,215,70)},
 	{Name="Void Whale", Rarity="Legendary", Income=340, Value=25000, Shape="Ball", Color=Color3.fromRGB(80,65,155)},
+	{Name="Inferno Phoenix", Rarity="Legendary", Income=480, Value=42000, Shape="Ball", Color=Color3.fromRGB(255,95,35)},
 	{Name="Galaxy Kitsune", Rarity="Mythic", Income=1200, Value=125000, Shape="Ball", Color=Color3.fromRGB(255,75,170)},
 	{Name="Chrono Dragon", Rarity="Mythic", Income=1800, Value=200000, Shape="Ball", Color=Color3.fromRGB(70,235,255)},
+	{Name="Abyss Leviathan", Rarity="Mythic", Income=2600, Value=360000, Shape="Ball", Color=Color3.fromRGB(45,65,180)},
 	{Name="???", Rarity="Secret", Income=10000, Value=2500000, Shape="Ball", Color=Color3.fromRGB(30,255,245)},
+	{Name="Null Sovereign", Rarity="Secret", Income=18000, Value=5000000, Shape="Block", Color=Color3.fromRGB(15,15,30)},
 }
 
 Config.Coins = {
@@ -45,12 +52,15 @@ Config.Coins = {
 	Gold = {Name="Golden Coin", Price=25000, Luck=2.8, Rarity="Epic", Color=Color3.fromRGB(255,195,40), Power=1.2},
 	Crystal = {Name="Crystal Coin", Price=150000, Luck=4.5, Rarity="Legendary", Color=Color3.fromRGB(70,235,255), Power=1.35},
 	Phantom = {Name="Phantom Coin", Price=1250000, Luck=8, Rarity="Mythic", Color=Color3.fromRGB(170,90,255), Power=1.6},
+	Celestial = {Name="Celestial Coin", Price=10000000, Luck=12, Rarity="Mythic", Color=Color3.fromRGB(255,245,150), Power=1.9},
+	Singularity = {Name="Singularity Coin", Price=75000000, Luck=20, Rarity="Secret", Color=Color3.fromRGB(25,25,40), Power=2.4},
 }
 
 Config.Machines = {
 	Basic = {Name="Treadmill", Price=300, PowerPerTrain=2, MaxLevel=25, Color=Color3.fromRGB(70,170,255)},
-	Pro = {Name="Power Press", Price=5000, PowerPerTrain=8, MaxLevel=40, Color=Color3.fromRGB(255,145,55)},
-	Quantum = {Name="Quantum Reactor", Price=85000, PowerPerTrain=30, MaxLevel=60, Color=Color3.fromRGB(190,80,255)},
+	Pro = {Name="Power Press", Price=5000, PowerPerTrain=8, MaxLevel=120, Color=Color3.fromRGB(255,145,55)},
+	Quantum = {Name="Quantum Reactor", Price=85000, PowerPerTrain=80, MaxLevel=300, Color=Color3.fromRGB(190,80,255)},
+	Astral = {Name="Astral Forge", Price=4000000, PowerPerTrain=160, MaxLevel=800, Color=Color3.fromRGB(80,235,220)},
 }
 
 Config.Worlds = {

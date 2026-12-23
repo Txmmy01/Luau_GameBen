@@ -23,7 +23,7 @@ function CoinService.Throw(player)
 	if not coin or not data.Coins[data.EquippedCoin] then return end
 	activeThrows[player] = true
 	player:SetAttribute("ThrowReady", false)
-	local distance = math.clamp(data.Power * coin.Power * 1.8, 25, Config.MaxThrowDistance)
+	local distance = math.clamp(math.sqrt(data.Power / Config.StartingPower) * 45 * coin.Power, 25, Config.MaxThrowDistance)
 	local direction = root.CFrame.LookVector
 	local landing = root.Position + direction * distance
 	landing = Vector3.new(landing.X, 3, landing.Z)
