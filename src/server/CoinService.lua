@@ -44,7 +44,13 @@ function CoinService.Throw(player)
 	end
 	if token.Parent then token.Position = landing end
 	task.delay(2, function() if token.Parent then token:Destroy() end end)
-	local pet = PetService.Roll(coin.Luck)
+	local worldMultiplier = 1
+	for _, world in ipairs(Config.Worlds) do
+		if world.Id == data.CurrentWorld then worldMultiplier = world.Multiplier break end
+	end
+	local pet = PetService.Roll(coin.Luck * worldMultiplier)
+	pet.Income = math.floor(pet.Income * worldMultiplier)
+	pet.Value = math.floor(pet.Value * worldMultiplier)
 	table.insert(data.Pets, pet)
 	data.Stats.Throws += 1
 	data.Stats.Distance = math.max(data.Stats.Distance, distance)

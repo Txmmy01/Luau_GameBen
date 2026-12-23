@@ -33,6 +33,34 @@ end
 DataService.Start()
 WorldService.Init()
 PlotService.Init()
+
+-- World portals are server-authoritative: power is checked before unlocking or teleporting.
+for _, zone in ipairs(workspace.CoinboundWorld:GetChildren()) do
+	local portal = zone:FindFirstChild("Portal")
+	local prompt = portal and portal:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then
+		prompt.Triggered:Connect(function(player)
+			local data = DataService.Get(player)
+			local worldId = portal:GetAttribute("WorldId")
+			if not data or type(worldId) ~= "string" then return end
+			for _, world in ipairs(Config.Worlds) do
+				if world.Id == worldId then
+					if data.Power < world.RequiredPower then
+						Notify:FireClient(player, "error", "Benötigt "..world.RequiredPower.." Wurfkraft.")
+						return
+					end
+					data.UnlockedWorlds[worldId] = true
+					data.CurrentWorld = worldId
+					local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+					if root then root.CFrame = CFrame.new(portal.Position + Vector3.new(0, 5, 24)) end
+					Notify:FireClient(player, "success", world.Name.." betreten! Pet-Einnahmen und Glück x"..world.Multiplier)
+					pushState(player)
+					return
+				end
+			end
+		end)
+	end
+end
 EconomyService.Init(DataService,Notify,pushState)
 CoinService.Init(DataService,PlotService,PetService,Notify,pushState)
 TrainingService.Init(DataService,EconomyService,Notify,pushState)

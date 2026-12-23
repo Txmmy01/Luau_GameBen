@@ -39,6 +39,12 @@ function WorldService.Init()
 		local zone = Instance.new("Model")
 		zone.Name, zone.Parent = world.Id, root
 		part(zone, "Platform", Vector3.new(140, 3, 140), Vector3.new(x, 0, -300), ({Color3.fromRGB(80,160,100), Color3.fromRGB(220,175,90), Color3.fromRGB(155,220,255), Color3.fromRGB(100,70,180), Color3.fromRGB(35,35,75)})[index], Enum.Material.Slate)
+		local portal = part(zone, "Portal", Vector3.new(12, 1, 12), Vector3.new(x, 2, -300), Color3.fromRGB(90, 220, 255), Enum.Material.Neon)
+		portal:SetAttribute("WorldId", world.Id)
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.ActionText, prompt.ObjectText = "Enter World", world.Name
+		prompt.HoldDuration, prompt.MaxActivationDistance = 1, 14
+		prompt.Parent = portal
 		local sign = part(zone, "WorldSign", Vector3.new(18, 12, 1), Vector3.new(x, 9, -230), Color3.fromRGB(30,35,50))
 		local gui = Instance.new("BillboardGui"); gui.Size = UDim2.fromOffset(260, 70); gui.StudsOffset = Vector3.new(0, 9, 0); gui.AlwaysOnTop = true; gui.Parent = sign
 		local label = Instance.new("TextLabel"); label.Size = UDim2.fromScale(1,1); label.BackgroundTransparency = 1; label.Text = world.Name .. "\n" .. world.RequiredPower .. " Power"; label.TextColor3 = Color3.new(1,1,1); label.TextScaled = true; label.Font = Enum.Font.GothamBold; label.Parent = gui

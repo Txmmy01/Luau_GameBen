@@ -11,7 +11,7 @@ local cache = {}
 local saving = {}
 
 local TEMPLATE = {
-	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower,
+	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower, CurrentWorld = "Meadow",
 	Coins = {Starter = true}, EquippedCoin = "Starter", Pets = {}, PlacedPets = {},
 	Machines = {}, MachineLevels = {}, UnlockedWorlds = {Meadow = true},
 	Stats = {Throws = 0, Distance = 0, HeistsEscaped = 0, HeistsCaught = 0},
@@ -24,6 +24,7 @@ local function normalize(data)
 	end
 	data.Cash = math.max(0, tonumber(data.Cash) or Config.StartingCash)
 	data.Power = math.max(Config.StartingPower, tonumber(data.Power) or Config.StartingPower)
+	if type(data.CurrentWorld) ~= "string" then data.CurrentWorld = "Meadow" end
 	if type(data.Coins) ~= "table" then data.Coins = {Starter = true} end
 	if type(data.Pets) ~= "table" then data.Pets = {} end
 	if type(data.PlacedPets) ~= "table" then data.PlacedPets = {} end

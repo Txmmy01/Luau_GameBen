@@ -59,7 +59,7 @@ local function refresh()
 	if not data then return end
 	cashLabel.Text="Coins: "..tostring(math.floor(data.Cash))
 	powerLabel.Text="Throw Power: "..tostring(math.floor(data.Power))
-	local coin=Config.Coins[data.EquippedCoin]; coinLabel.Text="Coin: "..(coin and coin.Name or "--")
+	local coin=Config.Coins[data.EquippedCoin]; coinLabel.Text="Coin: "..(coin and coin.Name or "--").." • "..tostring(data.CurrentWorld or "Meadow")
 	clearRows(coinList); clearRows(machineList); clearRows(petList)
 	for id,c in pairs(Config.Coins) do
 		local owned=data.Coins[id]==true
