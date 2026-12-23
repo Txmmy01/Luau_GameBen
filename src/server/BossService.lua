@@ -3,6 +3,7 @@ local Workspace = game:GetService("Workspace")
 local BossService = {}
 local DataService,Notify,PushState
 local boss,health,maxHealth,lastHit=nil,nil,nil,{}
+local contributors={}
 local function spawnBoss()
 	if boss then boss:Destroy() end
 	local model=Instance.new("Model"); model.Name="WorldBoss_Golem"
@@ -24,12 +25,20 @@ function BossService.Attack(player)
 	if os.clock()-(lastHit[player] or 0)<1 then return end
 	lastHit[player]=os.clock()
 	local damage=math.clamp(math.floor(math.sqrt(data.Power)*2),5,250)
+	contributors[player]=true
 	health=math.max(0,health-damage)
 	local label=boss.PrimaryPart:FindFirstChildOfClass("BillboardGui")
 	if label then label.TextLabel.Text="WORLD BOSS • "..health.."/"..maxHealth end
 	if health==0 then
-		data.Cash+=25000; data.Power+=100
-		Notify:FireClient(player,"success","Boss besiegt! +25.000 Coins und +100 Power.")
+		for contributor in pairs(contributors) do
+			local rewardData=DataService.Get(contributor)
+			if rewardData then
+				rewardData.Cash+=25000; rewardData.Power+=100
+				Notify:FireClient(contributor,"success","Boss besiegt! +25.000 Coins und +100 Power.")
+				PushState(contributor)
+			end
+		end
+		contributors={}
 		health=maxHealth
 		if boss then boss:Destroy(); boss=nil end
 		task.delay(15,function() if not boss then spawnBoss() end end)
