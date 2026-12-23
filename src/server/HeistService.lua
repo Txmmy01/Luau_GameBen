@@ -43,15 +43,23 @@ function HeistService.Start(player)
 	local distance = math.clamp(data.Power * 1.8, 35, Config.MaxThrowDistance)
 	local policeSpeed = Config.HeistBaseSpeed + distance / 65
 	local startPosition = root.Position
-	local guard = Instance.new("Part")
+	local guard = Instance.new("Model")
 	guard.Name = "CoinboundPolice"
-	guard.Shape = Enum.PartType.Block
-	guard.Size = Vector3.new(2.4, 4.5, 2.4)
-	guard.Color = Color3.fromRGB(35, 75, 160)
-	guard.Material = Enum.Material.SmoothPlastic
-	guard.Anchored = true
-	guard.CanCollide = false
-	guard.Position = root.Position - root.CFrame.LookVector * 12 + Vector3.new(0, 1, 0)
+	local guardOrigin = root.Position - root.CFrame.LookVector * 12
+	local function policePart(name, size, offset, color, material)
+		local part = Instance.new("Part")
+		part.Name, part.Size = name, size
+		part.Position = guardOrigin + offset
+		part.Color, part.Material = color, material or Enum.Material.SmoothPlastic
+		part.Anchored, part.CanCollide = true, false
+		part.Parent = guard
+		return part
+	end
+	local body = policePart("HumanoidRootPart", Vector3.new(2.2, 3.2, 1.3), Vector3.new(0, 0, 0), Color3.fromRGB(30, 65, 145))
+	policePart("Head", Vector3.new(1.6, 1.6, 1.6), Vector3.new(0, 2.35, 0), Color3.fromRGB(235, 190, 150))
+	policePart("Cap", Vector3.new(1.9, 0.35, 1.9), Vector3.new(0, 3.25, 0), Color3.fromRGB(20, 40, 100))
+	policePart("Badge", Vector3.new(0.45, 0.55, 0.12), Vector3.new(0.55, 0.45, -0.72), Color3.fromRGB(255, 205, 55), Enum.Material.Metal)
+	guard.PrimaryPart = body
 	guard.Parent = workspace
 
 	local escaped, caught = false, false
@@ -60,14 +68,14 @@ function HeistService.Start(player)
 	Notify:FireClient(player, "heist", ("Polizei! Fliehe %.0f Studs – Ziel: %s"):format(distance, target.Pet.Name))
 
 	while player.Parent and root.Parent and os.clock() - started < timeLimit do
-		local offset = root.Position - guard.Position
+		local offset = root.Position - body.Position
 		local separation = offset.Magnitude
 		if separation < 4.5 then caught = true break end
 		if (root.Position - startPosition).Magnitude >= distance then escaped = true break end
 		if separation > 0.05 then
 			local step = math.min(policeSpeed * 0.1, separation)
-			local nextPosition = guard.Position + offset.Unit * step
-			guard.CFrame = CFrame.lookAt(nextPosition, root.Position)
+			local nextPosition = body.Position + offset.Unit * step
+			guard:PivotTo(CFrame.lookAt(nextPosition, root.Position))
 		end
 		task.wait(0.1)
 	end
