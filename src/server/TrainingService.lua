@@ -20,6 +20,14 @@ end
 function TrainingService.Train(player, machineId)
 	local data = DataService.Get(player); local machine = Config.Machines[machineId]
 	if not data or not machine or not data.Machines[machineId] then return end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local station = workspace:FindFirstChild("TrainingStations")
+	local core = station and station:FindFirstChild(machineId .. "_Core")
+	if not root or not core or (root.Position - core.Position).Magnitude > 18 then
+		Notify:FireClient(player, "error", "Geh zur passenden Trainingsmaschine am Spawn.")
+		return
+	end
 	local level = data.MachineLevels[machineId] or 1
 	if level >= machine.MaxLevel then Notify:FireClient(player,"error","Maximales Level erreicht"); return end
 	local price = math.floor(machine.Price * (0.18 + level * 0.12))

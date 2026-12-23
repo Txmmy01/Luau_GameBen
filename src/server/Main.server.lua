@@ -96,6 +96,16 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 		TrainingService.Train(player,payload)
 	elseif action=="Heist" then
 		task.spawn(HeistService.Start,player)
+	elseif action=="ReturnToPlot" then
+		local position=PlotService.GetReturnPosition(player)
+		local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if position and root and (root.Position-position).Magnitude<28 then
+			player:SetAttribute("ThrowReady",true)
+			Notify:FireClient(player,"success","Wurf bereit!")
+			pushState(player)
+		else
+			Notify:FireClient(player,"error","Du bist noch nicht an deinem Plot.")
+		end
 	elseif action=="UnlockWorld" and type(payload)=="string" then
 		for _,world in ipairs(Config.Worlds) do
 			if world.Id==payload and data.Power>=world.RequiredPower then data.UnlockedWorlds[payload]=true; Notify:FireClient(player,"success",world.Name.." freigeschaltet"); pushState(player) end

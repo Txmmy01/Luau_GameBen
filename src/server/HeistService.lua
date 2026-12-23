@@ -51,7 +51,7 @@ function HeistService.Start(player)
 	guard.Material = Enum.Material.SmoothPlastic
 	guard.Anchored = true
 	guard.CanCollide = false
-	guard.Position = root.Position + root.CFrame.LookVector * 16 + Vector3.new(0, 1, 0)
+	guard.Position = root.Position - root.CFrame.LookVector * 12 + Vector3.new(0, 1, 0)
 	guard.Parent = workspace
 
 	local escaped, caught = false, false
