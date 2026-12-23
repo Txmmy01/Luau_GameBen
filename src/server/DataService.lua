@@ -9,6 +9,7 @@ local Store = DataStoreService:GetDataStore(Config.DataStoreName)
 local DataService = {}
 local cache = {}
 local saving = {}
+local leaving = {}
 
 local TEMPLATE = {
 	Version = 1, Cash = Config.StartingCash, Power = Config.StartingPower, CurrentWorld = "Meadow", Rebirths = 0,
@@ -40,10 +41,10 @@ local function normalize(data)
 	if type(data.UnlockedWorlds) ~= "table" then data.UnlockedWorlds = {Meadow = true} end
 	if type(data.Stats) ~= "table" then data.Stats = Util.deepCopy(TEMPLATE.Stats) end
 	for stat, defaultValue in pairs(TEMPLATE.Stats) do
-		data.Stats[stat] = tonumber(data.Stats[stat]) or defaultValue
+		data.Stats[stat] = math.max(0, tonumber(data.Stats[stat]) or defaultValue)
 	end
 	data.Coins.Starter = true
-	if not data.Coins[data.EquippedCoin] then data.EquippedCoin = "Starter" end
+	if type(data.EquippedCoin) ~= "string" or not data.Coins[data.EquippedCoin] then data.EquippedCoin = "Starter" end
 	return data
 end
 
@@ -83,7 +84,10 @@ function DataService.Save(player)
 		local ok, err = pcall(function()
 			Store:UpdateAsync(key, function() return snapshot end)
 		end)
-		if ok then saving[player] = nil; return true end
+		if ok then
+			saving[player] = nil
+			return true
+		end
 		warn(("Data save %s attempt %d: %s"):format(player.Name, attempt, tostring(err)))
 		task.wait(attempt * 2)
 	end
@@ -92,9 +96,28 @@ function DataService.Save(player)
 end
 
 function DataService.Remove(player)
+	leaving[player] = true
 	while saving[player] do task.wait(0.1) end
-	DataService.Save(player)
-	cache[player] = nil
+	if DataService.Save(player) then
+		cache[player] = nil
+		leaving[player] = nil
+		return
+	end
+
+	-- Keep the last in-memory snapshot alive after PlayerRemoving. A transient
+	-- DataStore outage must not discard the only copy before BindToClose/retry.
+	warn(("Keeping unsaved data for %s in memory; retrying in background."):format(player.Name))
+	task.spawn(function()
+		for attempt = 1, 5 do
+			task.wait(math.min(10 * attempt, 60))
+			if DataService.Save(player) then
+				cache[player] = nil
+				leaving[player] = nil
+				return
+			end
+		end
+		warn(("Final save retries failed for %s; data remains cached until shutdown."):format(player.Name))
+	end)
 end
 
 function DataService.Start()
