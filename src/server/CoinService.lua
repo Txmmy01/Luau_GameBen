@@ -52,7 +52,7 @@ function CoinService.Throw(player)
 	end
 	local rebirthMultiplier = RebirthService.GetMultiplier(data.Rebirths)
 	local pet = PetService.Roll(coin.Luck * worldMultiplier * rebirthMultiplier)
-	pet.Income = math.floor(pet.Income * worldMultiplier * rebirthMultiplier)
+	pet.Income = math.floor(pet.Income * worldMultiplier)
 	pet.Value = math.floor(pet.Value * worldMultiplier)
 	table.insert(data.Pets, pet)
 	QuestService.Add(player, "Throws", 1)
