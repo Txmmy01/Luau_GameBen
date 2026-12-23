@@ -43,7 +43,10 @@ function CoinService.Throw(player)
 			token.Orientation += Vector3.new(0, 0, 28)
 			task.wait()
 		end
-		if not player.Parent or not root.Parent or not DataService.Get(player) then return end
+		if not player.Parent or not root.Parent or not DataService.Get(player) then
+			if player.Parent and DataService.Get(player) then player:SetAttribute("ThrowReady", true) end
+			return
+		end
 		if token.Parent then token.Position = landing end
 
 		local worldMultiplier = 1
