@@ -41,7 +41,7 @@ local function makePart(model, name, size, offset, color, material, shape, angle
 	part.CanCollide = false
 	part.CanTouch = false
 	part.CanQuery = false
-	part.CastShadow = true
+	part.CastShadow = name == "Body"
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	part.Material = material or Enum.Material.SmoothPlastic
