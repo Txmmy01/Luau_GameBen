@@ -48,9 +48,8 @@ function DataService.Load(player)
 	return cache[player]
 end
 
-function DataService.Get(player)
-	return cache[player]
-end
+function DataService.Get(player) return cache[player] end
+function DataService.GetAll() return cache end
 
 function DataService.Save(player)
 	local data = cache[player]

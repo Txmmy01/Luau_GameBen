@@ -8,12 +8,12 @@ function EconomyService.Init(dataService, notify, pushState)
 	task.spawn(function()
 		while true do
 			task.wait(Config.IncomeTickSeconds)
-			for player, data in pairs(DataService.Cache) do
+			for player, data in pairs(DataService.GetAll()) do
 				local income = 0
+				local placed = {}
+				for _, petId in pairs(data.PlacedPets) do placed[petId] = true end
 				for _, pet in ipairs(data.Pets) do
-					for _, placedId in pairs(data.PlacedPets) do
-						if placedId == pet.Id then income += pet.Income end
-					end
+					if placed[pet.Id] then income += tonumber(pet.Income) or 0 end
 				end
 				if income > 0 then
 					local amount = math.floor(income * Config.IncomeTickSeconds)

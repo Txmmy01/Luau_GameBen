@@ -24,7 +24,7 @@ local cashLabel=label(hud,"Coins: loading",UDim2.new(1,-24,0,30),UDim2.fromOffse
 local powerLabel=label(hud,"Throw Power: --",UDim2.new(1,-24,0,25),UDim2.fromOffset(14,43),16)
 local coinLabel=label(hud,"Coin: --",UDim2.new(1,-24,0,25),UDim2.fromOffset(14,72),15,Color3.fromRGB(120,220,255))
 local throw=button(gui,"THROW",UDim2.fromOffset(190,58),UDim2.new(0.5,-95,1,-88),Color3.fromRGB(45,170,115),function() Action:FireServer("Throw") end)
-local nav=Instance.new("Frame"); nav.Size=UDim2.fromOffset(150,240); nav.Position=UDim2.new(1,-168,0.5,-120); nav.BackgroundTransparency=1; nav.Parent=gui
+local nav=Instance.new("Frame"); nav.Size=UDim2.fromOffset(150,290); nav.Position=UDim2.new(1,-168,0.5,-145); nav.BackgroundTransparency=1; nav.Parent=gui
 local shop=panel("CoinShop",UDim2.fromOffset(430,440),UDim2.new(0.5,-215,0.5,-220))
 local training=panel("TrainingShop",UDim2.fromOffset(430,440),UDim2.new(0.5,-215,0.5,-220))
 local petsPanel=panel("Pets",UDim2.fromOffset(500,460),UDim2.new(0.5,-250,0.5,-230))
@@ -33,6 +33,7 @@ button(nav,"COIN SHOP",UDim2.fromOffset(145,42),UDim2.fromOffset(0,0),nil,functi
 button(nav,"TRAINING",UDim2.fromOffset(145,42),UDim2.fromOffset(0,50),nil,function() closeAll(); training.Visible=true end)
 button(nav,"PETS / PLOT",UDim2.fromOffset(145,42),UDim2.fromOffset(0,100),nil,function() closeAll(); petsPanel.Visible=true end)
 button(nav,"RETURN",UDim2.fromOffset(145,42),UDim2.fromOffset(0,150),Color3.fromRGB(45,145,100),function() Action:FireServer("ReturnToPlot") end)
+button(nav,"PET HEIST",UDim2.fromOffset(145,42),UDim2.fromOffset(0,200),Color3.fromRGB(170,65,75),function() Action:FireServer("Heist") end)
 local function clearRows(frame)
 	for _,child in ipairs(frame:GetChildren()) do if child:GetAttribute("DynamicRow") then child:Destroy() end end
 end
@@ -75,7 +76,7 @@ local function refresh()
 	for _,pet in ipairs(data.Pets) do
 		local placed=false; local slot
 		for s,id in pairs(data.PlacedPets) do if id==pet.Id then placed=true; slot=s end end
-		row(pet.Name,pet.Rarity.." • +"..pet.Income.."/sec",placed and ("PLACED #"..slot) or "PLACE",Color3.fromRGB(65,120,175),function()
+		row(petList,pet.Name,pet.Rarity.." • +"..pet.Income.."/sec",placed and ("REMOVE #"..slot) or "PLACE",Color3.fromRGB(65,120,175),function()
 			if placed then Action:FireServer("RemovePet",slot) else
 				for i=1,12 do if not data.PlacedPets[tostring(i)] then Action:FireServer("PlacePet",{PetId=pet.Id,Slot=i}); break end end
 			end

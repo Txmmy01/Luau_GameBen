@@ -36,10 +36,7 @@ PlotService.Init()
 EconomyService.Init(DataService,Notify,pushState)
 CoinService.Init(DataService,PlotService,PetService,Notify,pushState)
 TrainingService.Init(DataService,EconomyService,Notify,pushState)
-HeistService.Init(DataService,PetService,Notify,pushState)
-
--- Expose cache only to the server-side economy tick.
-DataService.Cache = setmetatable({}, {__index=function(_,player) return DataService.Get(player) end, __pairs=function() return next, DataService._cache or {}, nil end})
+HeistService.Init(DataService,PetService,PlotService,Notify,pushState)
 
 local function onPlayer(player)
 	task.spawn(function()
@@ -55,6 +52,10 @@ local function onPlayer(player)
 				local root=character:FindFirstChild("HumanoidRootPart")
 				if root then root.CFrame=CFrame.new(spawn.Position+Vector3.new(0,3,0)) end
 			end)
+			if player.Character then
+				local root=player.Character:FindFirstChild("HumanoidRootPart")
+				if root then root.CFrame=CFrame.new(spawn.Position+Vector3.new(0,3,0)) end
+			end
 		end
 		pushState(player)
 	end)
@@ -93,14 +94,8 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 		TrainingService.Buy(player,payload)
 	elseif action=="Train" and type(payload)=="string" then
 		TrainingService.Train(player,payload)
-	elseif action=="Heist" and type(payload)=="string" then
-		task.spawn(HeistService.Start,player,payload)
-	elseif action=="ReturnToPlot" then
-		local position=PlotService.GetReturnPosition(player)
-		local character=player.Character; local root=character and character:FindFirstChild("HumanoidRootPart")
-		if position and root and (root.Position-position).Magnitude<28 then
-			player:SetAttribute("ThrowReady",true); Notify:FireClient(player,"success","Wurf bereit!"); pushState(player)
-		end
+	elseif action=="Heist" then
+		task.spawn(HeistService.Start,player)
 	elseif action=="UnlockWorld" and type(payload)=="string" then
 		for _,world in ipairs(Config.Worlds) do
 			if world.Id==payload and data.Power>=world.RequiredPower then data.UnlockedWorlds[payload]=true; Notify:FireClient(player,"success",world.Name.." freigeschaltet"); pushState(player) end
@@ -108,7 +103,6 @@ Action.OnServerEvent:Connect(function(player,action,payload)
 	end
 end)
 
--- Re-arm only on the owner's return pad; touch is validated by distance server-side.
 task.spawn(function()
 	while true do
 		task.wait(1)
