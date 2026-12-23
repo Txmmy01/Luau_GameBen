@@ -16,9 +16,10 @@ local function snapshot(session, player)
 	local other = session.A == player and session.B or session.A
 	local data = DataService.Get(other)
 	local ids = session.Offers[player]
-	local names = {}
+	local names, theirNames = {}, {}
 	for _, id in ipairs(ids) do local p = findPet(DataService.Get(player), id); if p then table.insert(names, p.Name) end end
-	message(player, "trade", {Id=session.Id, Other=other.Name, Offered=names, TheirOffer=session.Offers[other], Accepted=session.Accepted[player], TheirAccepted=session.Accepted[other]})
+	for _, id in ipairs(session.Offers[other]) do local p = findPet(DataService.Get(other), id); if p then table.insert(theirNames, p.Name) end end
+	message(player, "trade", {Id=session.Id, Other=other.Name, Offered=names, TheirOffer=theirNames, Accepted=session.Accepted[player], TheirAccepted=session.Accepted[other]})
 end
 local function close(session, reason)
 	if not session then return end

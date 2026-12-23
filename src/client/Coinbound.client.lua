@@ -143,7 +143,7 @@ end
 State.OnClientEvent:Connect(function(newData) data=newData; refresh() end)
 Notify.OnClientEvent:Connect(function(kind,payload)
 	if kind=="trade" and type(payload)=="table" then
-		tradeId=payload.Id; tradeStatus.Text="Trading with "..tostring(payload.Other)..". Your accepted: "..tostring(payload.Accepted).." • Their accepted: "..tostring(payload.TheirAccepted); closeAll(); tradePanel.Visible=true; refresh(); return
+		tradeId=payload.Id; tradeStatus.Text="Trading with "..tostring(payload.Other).." | You: "..table.concat(payload.Offered or {},", ").." | Them: "..table.concat(payload.TheirOffer or {},", ").." | Accepted: "..tostring(payload.Accepted).."/"..tostring(payload.TheirAccepted); closeAll(); tradePanel.Visible=true; refresh(); return
 	elseif kind=="tradeRequest" and type(payload)=="table" then
 		tradeId=payload.Id; closeAll(); tradePanel.Visible=true
 		local prompt=Instance.new("Frame"); prompt.Size=UDim2.fromOffset(360,110); prompt.Position=UDim2.new(0.5,-180,0.5,-55); prompt.BackgroundColor3=Color3.fromRGB(35,45,65); prompt.Parent=gui; corner(prompt,12)
