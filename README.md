@@ -7,7 +7,7 @@ Coinbound is a modular Roblox experience built in Luau. Its core loop is:
 ## Included systems
 
 - Server-authoritative coin throws with coin luck/power stats and a rarity-weighted pet roll.
-- 18 pets across Common, Uncommon, Rare, Epic, Legendary, Mythic, and Secret.
+- 20 pets across Common, Uncommon, Rare, Epic, Legendary, Mythic, and Secret.
 - 8 collectible/equippable coins.
 - 24 procedural player plots with 12 pet slots each.
 - Persistent pet inventory, equipped coin, cash, throw power, machine levels, unlocked worlds, and heist statistics.
